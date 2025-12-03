@@ -10,7 +10,7 @@ public class Programa {
 
         do {
             // Menú
-            System.out.println("\nAplicación de PaqueteMetes");
+            System.out.println("\nAplicación de PaqueteMetes version 1.0");
             System.out.println("1. Registrar Envío");
             System.out.println("2. Ver informe de Envío");
             System.out.println("X. Salir");
