@@ -2,69 +2,83 @@ import java.util.Scanner;
 
 public class Programa {
 
+    // Scanner global
+    static Scanner sc = new Scanner(System.in);
+    static Envio[] envios = new Envio[50];
+    static Integer iEnvios = 0;
+
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
+
         boolean repetirMenu = true;
 
-        Envio envio = null; // Para guardar el último envío registrado
-
         do {
-            // Menú
-            System.out.println("\nAplicación de PaqueteMetes version 1.0");
-            System.out.println("1. Registrar Envío");
-            System.out.println("2. Ver informe de Envío");
-            System.out.println("X. Salir");
-            System.out.print("Opción: ");
-            String opcion = teclado.nextLine();
+            String opcion = verMenu();   // verMenu ahora devuelve la opción
 
-            switch (opcion.toUpperCase()) {
+            switch (opcion) {
                 case "1":
-                    // Registrar Envío
-                    try {
-                        System.out.println("\nRegistro de Envío");
-                        System.out.print("\tNúmero: ");
-                        String numero = teclado.nextLine();
-
-                        System.out.print("\tPrecio: ");
-                        Float precio = Float.valueOf(teclado.nextLine());
-
-                        envio = new Envio();
-                        envio.numero = numero;
-                        envio.precio = precio;
-
-                        System.out.println("Registro OK");
-                    } catch (Exception e) {
-                        System.out.println("Registro KO");
-                    }
+                    registrarEnvio();
                     break;
 
                 case "2":
-                    // Ver informe
-                    if (envio == null) {
-                        System.out.println("No hay envíos registrados.");
-                    } else {
-                        System.out.println("\nInforme de Envío:");
-                        System.out.println("\tNúmero: " + envio.numero);
-                        System.out.println("\tPrecio: " + envio.precio);
-                    }
+                    System.out.println("Mostrando informe...\n");
+                    verinforme();
                     break;
 
                 case "X":
+                case "x":
                     repetirMenu = false;
                     break;
 
                 default:
-                    System.out.println("Opción desconocida.");
+                    System.out.println("Opción desconocida\n");
             }
 
         } while (repetirMenu);
 
-        teclado.close();
+        // Esto se ejecuta solo cuando se sale del menú
+        sc.close();
         System.out.println("Fin del programa. Espero volver a verle pronto.");
     }
-}
 
-class Envio {
-    public String numero;
-    public Float precio;
+    public static void verinforme(){
+        System.out.println("\nINFORME DE ENVIOS");
+        for(int i = 0; i < iEnvios; i++){
+        System.out.println("\t" + (i + 1) + ". " + envios[i].numero + ":\t" + envios[i].precio + " €");
+        }
+        System.out.println("----------------");
+        System.out.println("TOTAL: \t35.89");
+    }
+    // verMenu debe devolver la opción
+    public static String verMenu() {
+        System.out.println("APLICACION DE PAQUETERÍA version 1.0");
+        System.out.println("1. Registrar envío");
+        System.out.println("2. Ver informe de envíos");
+        System.out.println("x. Salir");
+        System.out.print("Opción: ");
+        return sc.nextLine();  // Devuelve lo que el usuario escribió
+    }
+
+    public static void registrarEnvio() {
+        while(true){
+        try {
+            System.out.println("\nRegistro de Envío");
+            System.out.print("\tNúmero: ");
+            String numero = sc.nextLine();
+
+            if (numero.equals(""))
+                break;
+            System.out.print("\tPrecio: ");
+            float precio = Float.parseFloat(sc.nextLine());
+
+            Envio envio = new Envio();
+            envio.numero = numero;
+            envio.precio = precio;
+            envios[iEnvios++] = envio;
+
+            System.out.println("Registro OK\n");
+        } catch (Exception excepcion) {
+            System.out.println("Registro KO\n");
+        }
+    }
+    }
 }
